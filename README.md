@@ -3,7 +3,7 @@
 Carte gratuite des vétérinaires en France : urgences et gardes 24h/24, cliniques ouvertes maintenant, spécialités (NAC, chats, chevaux, animaux de ferme, chirurgie, imagerie, comportement…).
 
 - **100 % gratuit** : aucune clé d’API, aucun serveur à payer, aucun compte pour les visiteurs.
-- **Données** : OpenStreetMap (libres, corrigeables par tous). Fond de carte CARTO.
+- **Données** : OpenStreetMap (libres, corrigeables par tous). Fond de carte OpenStreetMap.
 - **Site statique** : HTML, CSS et JavaScript simples. Rien à compiler.
 - **Accessible** : police Atkinson Hyperlegible (conçue pour les personnes malvoyantes), contrastes forts, navigation au clavier, liste lisible par les lecteurs d’écran, installable sur le téléphone.
 
@@ -42,4 +42,4 @@ Sans fichier de données, le site interroge OpenStreetMap en direct : ça marche
 
 - OpenStreetMap recense environ 4 200 vétérinaires en France, et peu d’entre eux indiquent qu’ils font les urgences. Le bouton « 3115 » reste donc essentiel. Chaque correction faite sur OpenStreetMap (ou dans `complements.json`) améliore la carte.
 - Les spécialités sont déduites du nom et de la description de l’établissement.
-- Le fond de carte CARTO est gratuit jusqu’à 75 000 affichages par mois, largement suffisant pour démarrer.
+- Le fond de carte vient des serveurs d’OpenStreetMap, gratuits pour un usage raisonnable. Si le site devient très fréquenté, il faudra passer à un fournisseur de tuiles dédié.

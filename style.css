@@ -74,6 +74,7 @@ a { color: inherit; }
 .map-wrap { position: relative; }
 #map { position: absolute; inset: 0; background: #DDE5E1; }
 body.sos-on #map { background: #0E1C2B; }
+body.sos-on .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85); }
 
 /* ---------- Marque ---------- */
 .brand h1 {

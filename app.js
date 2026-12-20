@@ -11,11 +11,9 @@
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   ];
   const NOMINATIM = "https://nominatim.openstreetmap.org/search";
-  const TILES = {
-    day: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    night: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-  };
-  const ATTRIB = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+  // Tuiles OpenStreetMap (gratuites). Le mode nuit est obtenu en inversant les couleurs en CSS.
+  const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const ATTRIB = '&copy; <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>';
 
   // Spécialités repérées dans le nom, la description ou les étiquettes OpenStreetMap
   const SPECS = [
@@ -58,7 +56,7 @@
 
   // ---------- Carte ----------
   const map = L.map("map", { zoomControl: true, minZoom: 5, maxZoom: 19, preferCanvas: false }).setView([46.6, 2.4], 6);
-  const tiles = L.tileLayer(TILES.day, { attribution: ATTRIB, subdomains: "abcd", maxZoom: 19, detectRetina: true }).addTo(map);
+  const tiles = L.tileLayer(TILES, { attribution: ATTRIB, maxZoom: 19 }).addTo(map);
   map.attributionControl.setPrefix(false);
 
   const cluster = L.markerClusterGroup({
@@ -442,7 +440,6 @@
     $("#sos-help").hidden = !on;
     $("#f-urg").checked = on || state.urg;
     $("#f-urg").disabled = on;
-    tiles.setUrl(on ? TILES.night : TILES.day);
     document.querySelector('meta[name="theme-color"]').content = on ? "#12263A" : "#1F6E5A";
     if (on) history.replaceState(null, "", "#urgence"); else history.replaceState(null, "", location.pathname + location.search);
     refresh(true);
