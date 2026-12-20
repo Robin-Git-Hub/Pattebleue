@@ -431,6 +431,7 @@
       const bounds = L.latLngBounds([bb[0], bb[2]], [bb[1], bb[3]]);
       map.fitBounds(bounds, { maxZoom: 14 });
       if (map.getZoom() < 12) map.setView(ll, 12);
+      viewBounds(); // mémorise la zone avant de masquer la carte sur mobile
       setView(window.matchMedia("(max-width: 820px)").matches ? "list" : "map");
     } catch (err) {
       $("#count").textContent = "La recherche ne répond pas. Vérifiez votre connexion et réessayez.";
@@ -589,9 +590,16 @@
   });
 
   setView("map");
+  // Liens depuis la page d’accueil : ?q=Lyon, ?autour=1, ?spec=nac, #urgence, #proposer
+  const params = new URLSearchParams(location.search);
+  for (const id of params.getAll("spec")) if (SPECS.some((x) => x.id === id)) state.specs.add(id);
   if (location.hash === "#urgence") setSos(true);
   renderList();
   loadInitial();
+  map.invalidateSize();
+  if (params.get("q")) { $("#q").value = params.get("q"); $("#search").requestSubmit(); }
+  else if (params.get("autour")) $("#locate").click();
+  if (location.hash === "#proposer") document.querySelector("[data-open-add]").click();
   // Les horaires « ouvert maintenant » changent avec le temps
   setInterval(() => { if (state.ohReady) refresh(true); }, 5 * 60 * 1000);
 })();

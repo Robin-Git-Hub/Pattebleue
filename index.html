@@ -4,168 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pattebleue : trouver un vétérinaire et les urgences près de chez vous</title>
-  <meta name="description" content="Carte gratuite des vétérinaires en France : urgences 24h/24, cliniques ouvertes maintenant et spécialités (NAC, équins, comportement…).">
+  <meta name="description" content="Carte gratuite des vétérinaires en France : urgences 24h/24, cliniques ouvertes maintenant et spécialités (NAC, chevaux, animaux de ferme…). Sans inscription.">
   <meta name="theme-color" content="#F8F3ED">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="accueil.css?v=4">
 </head>
-<body>
-  <a class="skip" href="#liste">Aller directement à la liste des vétérinaires</a>
+<body class="accueil">
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <div class="app">
-    <aside class="panel" aria-label="Recherche et résultats">
-      <header class="brand">
-        <h1><img src="icon.svg" alt="" width="44" height="44"> Pattebleue</h1>
-        <p class="tagline">Le bon vétérinaire, au bon endroit, au bon moment.</p>
-        <button type="button" class="add-btn add-btn-head" data-open-add aria-label="Proposer une clinique">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          Proposer
-        </button>
-      </header>
+  <header class="top">
+    <a href="./" class="logo"><img src="icon.svg" alt="" width="42" height="42"> Pattebleue</a>
+    <nav aria-label="Menu">
+      <a href="#comment" class="nav-link">Comment ça marche</a>
+      <a href="carte.html#proposer" class="nav-link">Proposer une clinique</a>
+      <a href="carte.html#urgence" class="nav-sos">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="6"/></svg>
+        Mon animal a besoin d’aide
+      </a>
+    </nav>
+  </header>
 
-      <button type="button" id="sos" class="sos" aria-pressed="false">
-        <span class="sos-title">Mon animal a besoin d’aide maintenant</span>
-        <span class="sos-sub">Afficher seulement les urgences et les gardes 24h/24</span>
-      </button>
-
-      <section id="sos-help" class="sos-help" hidden aria-labelledby="sos-help-title">
-        <h2 id="sos-help-title">En cas d’urgence</h2>
-        <ul>
-          <li><a class="call" href="tel:3115"><strong>3115</strong> Urgences vétérinaires, 24h/24</a>
-            <small>Vous met en relation avec un vétérinaire de garde selon votre code postal (département couvert ou non : essayez).</small></li>
-          <li><a class="call" href="tel:+33478871040"><strong>04 78 87 10 40</strong> Centre antipoison vétérinaire (CNITV)</a>
-            <small>Ingestion de chocolat, raisin, médicament, plante, produit ménager… Tous les jours de 8 h 30 à minuit.</small></li>
-        </ul>
-        <p class="hint">Appelez toujours avant de vous déplacer : la clinique vous dira si elle peut vous recevoir.</p>
-      </section>
-
-      <form id="search" class="search" role="search">
-        <label for="q">Ville, adresse ou code postal</label>
-        <div class="search-row">
-          <input id="q" name="q" type="search" autocomplete="street-address" placeholder="ex. Lyon 7e ou 33000" enterkeyhint="search">
-          <button type="submit" class="btn">Chercher</button>
-        </div>
-        <button type="button" id="locate" class="btn btn-ghost">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          Autour de moi
-        </button>
-      </form>
-
-      <fieldset class="filters">
-        <legend>Affiner</legend>
-        <div class="chips" id="chips-main">
-          <label class="chip chip-urg"><input type="checkbox" id="f-urg"> Urgences / 24h/24</label>
-          <label class="chip"><input type="checkbox" id="f-open"> Ouvert maintenant</label>
-        </div>
-        <div class="chips" id="chips-spec" aria-label="Spécialités et animaux"></div>
-      </fieldset>
-
-      <div class="results-head">
-        <h2 id="count" aria-live="polite">Cherchez une ville pour commencer</h2>
-        <div class="view-switch" role="group" aria-label="Affichage">
-          <button type="button" data-view="map" aria-pressed="true">Carte</button>
-          <button type="button" data-view="list" aria-pressed="false">Liste</button>
+  <main id="contenu">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Le bon véto, au bon endroit, au bon moment.</h1>
+        <p class="lead">Tous les vétérinaires de France sur une carte : urgences 24h/24, cliniques ouvertes maintenant et spécialistes. Gratuit, sans inscription.</p>
+        <form class="hero-search" action="carte.html" method="get" role="search">
+          <label for="hq" class="sr">Ville, adresse ou code postal</label>
+          <input id="hq" name="q" type="search" placeholder="Ville ou code postal" autocomplete="address-level2" enterkeyhint="search" required>
+          <button type="submit">Chercher</button>
+        </form>
+        <div class="hero-alt">
+          <a href="carte.html?autour=1" class="pill">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Autour de moi
+          </a>
+          <a href="carte.html" class="pill">Voir toute la carte</a>
         </div>
       </div>
-
-      <ol id="liste" class="list" tabindex="-1"></ol>
-
-      <footer class="foot">
-        <p>Données <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs OpenStreetMap</a>, mises à jour en continu par des bénévoles. Compléments <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> (licence CDLA Permissive 2.0), marqués « Info à confirmer ». Elles peuvent être incomplètes : un vétérinaire manque ou une info est fausse ? <button type="button" class="linkish" data-open-add>Proposez une clinique</button> ou <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">corrigez une info</a> : tout le monde en profitera.</p>
-        <p>Pattebleue ne remplace pas l’avis d’un vétérinaire.</p>
-      </footer>
-    </aside>
-
-    <main class="map-wrap">
-      <div id="map" role="region" aria-label="Carte des vétérinaires"></div>
-      <div id="map-msg" class="map-msg" role="status" hidden></div>
-      <button type="button" class="add-btn add-btn-map" data-open-add>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        Proposer une clinique
-      </button>
-      <div class="legend" aria-hidden="true">
-        <span><i class="dot dot-urg"></i>Urgences / 24h/24</span>
-        <span><i class="dot dot-spec"></i>Spécialité</span>
-        <span><i class="dot"></i>Vétérinaire</span>
+      <div class="hero-art" aria-hidden="true">
+        <span class="blob blob-ciel"></span>
+        <span class="blob blob-sable"></span>
+        <img src="img/chat.svg" alt="" class="art-chat">
+        <img src="img/chien.svg" alt="" class="art-chien">
+        <img src="img/oiseau.svg" alt="" class="art-oiseau">
       </div>
-    </main>
-  </div>
+    </section>
 
-  <dialog id="add" class="add" aria-labelledby="add-title">
-    <form id="add-form" method="dialog" novalidate>
-      <header class="add-head">
-        <img src="img/lapin.svg" alt="" width="96" height="90" class="add-art">
+    <section class="pour" aria-labelledby="pour-titre">
+      <div class="pour-intro">
+        <h2 id="pour-titre">Je cherche pour…</h2>
+        <p>On affiche les vétérinaires qui soignent votre animal.</p>
+      </div>
+      <a class="carte-animal" href="carte.html"><strong>Chien ou chat</strong><span>Tous les vétérinaires</span></a>
+      <a class="carte-animal" href="carte.html?spec=nac"><strong>Animal exotique</strong><span>Lapin, oiseau, reptile</span></a>
+      <a class="carte-animal" href="carte.html?spec=equin"><strong>Cheval</strong><span>Vétérinaires équins</span></a>
+      <a class="carte-animal" href="carte.html?spec=rurale"><strong>Animal de ferme</strong><span>Vétérinaires ruraux</span></a>
+    </section>
+
+    <section class="urgence" aria-labelledby="urg-titre">
+      <div>
+        <h2 id="urg-titre">Une urgence, la nuit ou le week-end ?</h2>
+        <p>Appelez le <strong>3115</strong> : on vous met en relation avec le vétérinaire de garde près de chez vous. Pour un poison (chocolat, médicament, plante…), appelez le centre antipoison vétérinaire.</p>
+      </div>
+      <div class="urg-actions">
+        <a href="tel:3115" class="urg-call">Appeler le 3115</a>
+        <a href="carte.html#urgence" class="urg-map">Voir les urgences sur la carte</a>
+      </div>
+    </section>
+
+    <section class="comment" id="comment" aria-labelledby="comment-titre">
+      <h2 id="comment-titre">Comment ça marche</h2>
+      <ol>
+        <li><span><strong>Cherchez</strong> votre ville, ou touchez « Autour de moi ».</span></li>
+        <li><span><strong>Filtrez</strong> : urgences, ouvert maintenant, chevaux, NAC…</span></li>
+        <li><span><strong>Appelez</strong> la clinique avant de vous déplacer, ou lancez l’itinéraire.</span></li>
+      </ol>
+      <div class="ajout">
+        <img src="img/lapin.svg" alt="" width="110" height="100">
         <div>
-          <h2 id="add-title">Proposer une clinique</h2>
-          <p>Une clinique manque ou a changé ? Dites-le-nous en une minute.</p>
+          <h3>Une clinique manque ?</h3>
+          <p>Les données viennent de bénévoles OpenStreetMap. Proposez une clinique en une minute : tout le monde en profitera.</p>
+          <a href="carte.html#proposer" class="pill">Proposer une clinique</a>
         </div>
-        <button type="button" class="add-close" data-close-add aria-label="Fermer">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        </button>
-      </header>
-
-      <div class="add-body" id="add-fields">
-        <p class="field">
-          <label for="a-nom">Nom de la clinique <span class="req">(obligatoire)</span></label>
-          <input id="a-nom" name="nom" required autocomplete="organization" placeholder="ex. Clinique vétérinaire des Tilleuls">
-        </p>
-        <p class="field">
-          <label for="a-adr">Adresse complète <span class="req">(obligatoire)</span></label>
-          <input id="a-adr" name="adr" required autocomplete="street-address" placeholder="ex. 12 rue des Lilas, 69007 Lyon">
-        </p>
-        <p class="field">
-          <label for="a-tel">Téléphone</label>
-          <input id="a-tel" name="tel" type="tel" autocomplete="tel" placeholder="ex. 04 72 00 00 00">
-        </p>
-        <fieldset class="field">
-          <legend>Reçoit-elle les urgences ?</legend>
-          <div class="seg">
-            <label><input type="radio" name="urg" value="non" checked> Non</label>
-            <label><input type="radio" name="urg" value="garde"> Oui, en garde</label>
-            <label><input type="radio" name="urg" value="24h"> Oui, 24h/24</label>
-          </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Spécialités ou animaux soignés</legend>
-          <div class="chips" id="a-specs"></div>
-        </fieldset>
-        <p class="field">
-          <label for="a-h">Horaires</label>
-          <input id="a-h" name="horaires" placeholder="ex. lun-ven 8h-19h, sam 9h-12h">
-        </p>
-        <p class="field">
-          <label for="a-web">Site web</label>
-          <input id="a-web" name="web" type="url" inputmode="url" placeholder="https://">
-        </p>
-        <p class="field">
-          <label for="a-note">Autre chose à savoir ?</label>
-          <textarea id="a-note" name="note" rows="2" placeholder="ex. la clinique a déménagé, nouveau numéro…"></textarea>
-        </p>
-        <p class="add-info">Votre proposition est envoyée sous forme de <strong>note publique OpenStreetMap</strong>. Des bénévoles la vérifient puis l’ajoutent à la carte, souvent en quelques jours. N’y écrivez rien de personnel.</p>
-        <p id="add-err" class="add-err" role="alert" hidden></p>
       </div>
+    </section>
+  </main>
 
-      <div class="add-done" id="add-done" hidden tabindex="-1">
-        <img src="img/oiseau.svg" alt="" width="120" height="110">
-        <h3>Merci, c’est envoyé !</h3>
-        <p>Votre proposition a été transmise aux bénévoles OpenStreetMap. Elle apparaîtra sur Pattebleue une fois vérifiée.</p>
-        <p><a id="add-link" href="#" target="_blank" rel="noopener">Suivre ma proposition</a></p>
-      </div>
-
-      <footer class="add-foot">
-        <button type="button" class="btn btn-ghost" data-close-add id="add-cancel">Annuler</button>
-        <button type="submit" class="btn" id="add-send" value="send">Envoyer la proposition</button>
-      </footer>
-    </form>
-  </dialog>
-
-  <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="vendor/leaflet.markercluster.js"></script>
-  <script src="app.js?v=3"></script>
+  <footer class="bas">
+    <p>Données © les contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> et <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>. Pattebleue ne remplace pas l’avis d’un vétérinaire.</p>
+  </footer>
 </body>
 </html>

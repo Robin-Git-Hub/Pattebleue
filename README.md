@@ -34,6 +34,8 @@ Sans fichier de données, le site interroge OpenStreetMap en direct : ça marche
 | `index.html` | La page |
 | `style.css` | Le design (couleurs en haut du fichier) |
 | `app.js` | La carte, les filtres, la recherche ; spécialités reconnues dans `SPECS` |
+| `index.html` | Page d’accueil |
+| `carte.html` | La carte des vétérinaires |
 | `data/overture.json` | Environ 4 000 vétérinaires absents d’OpenStreetMap, repris d’Overture Maps (licence CDLA Permissive 2.0), mis à jour par `scripts/maj-overture.py` |
 | `data/complements.json` | Vos ajouts à la main (voir `data/LISEZMOI.md`) |
 | `scripts/maj-donnees.mjs` | Télécharge les vétérinaires de France |
