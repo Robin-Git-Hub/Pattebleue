@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "0 3 * * 1"
   workflow_dispatch: {}   # bouton « Run workflow » pour lancer à la main
+  push:                   # et à chaque modification du script
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/maj-donnees.yml"
 
 permissions:
   contents: write
