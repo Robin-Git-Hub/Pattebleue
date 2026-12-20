@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vétofacile : trouver un vétérinaire et les urgences près de chez vous</title>
+  <meta name="description" content="Carte gratuite des vétérinaires en France : urgences 24h/24, cliniques ouvertes maintenant et spécialités (NAC, équins, comportement…).">
+  <meta name="theme-color" content="#1F6E5A">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#liste">Aller directement à la liste des vétérinaires</a>
+
+  <div class="app">
+    <aside class="panel" aria-label="Recherche et résultats">
+      <header class="brand">
+        <h1><img src="icon.svg" alt="" width="36" height="36"> Vétofacile</h1>
+        <p class="tagline">Le bon vétérinaire, au bon endroit, au bon moment.</p>
+      </header>
+
+      <button type="button" id="sos" class="sos" aria-pressed="false">
+        <span class="sos-title">Mon animal a besoin d’aide maintenant</span>
+        <span class="sos-sub">Afficher seulement les urgences et les gardes 24h/24</span>
+      </button>
+
+      <section id="sos-help" class="sos-help" hidden aria-labelledby="sos-help-title">
+        <h2 id="sos-help-title">En cas d’urgence</h2>
+        <ul>
+          <li><a class="call" href="tel:3115"><strong>3115</strong> Urgences vétérinaires, 24h/24</a>
+            <small>Vous met en relation avec un vétérinaire de garde selon votre code postal (département couvert ou non : essayez).</small></li>
+          <li><a class="call" href="tel:+33478871040"><strong>04 78 87 10 40</strong> Centre antipoison vétérinaire (CNITV)</a>
+            <small>Ingestion de chocolat, raisin, médicament, plante, produit ménager… Tous les jours de 8 h 30 à minuit.</small></li>
+        </ul>
+        <p class="hint">Appelez toujours avant de vous déplacer : la clinique vous dira si elle peut vous recevoir.</p>
+      </section>
+
+      <form id="search" class="search" role="search">
+        <label for="q">Ville, adresse ou code postal</label>
+        <div class="search-row">
+          <input id="q" name="q" type="search" autocomplete="street-address" placeholder="ex. Lyon 7e, 33000, rue de la Paix Nantes" enterkeyhint="search">
+          <button type="submit" class="btn">Chercher</button>
+        </div>
+        <button type="button" id="locate" class="btn btn-ghost">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Autour de moi
+        </button>
+      </form>
+
+      <fieldset class="filters">
+        <legend>Affiner</legend>
+        <div class="chips" id="chips-main">
+          <label class="chip chip-urg"><input type="checkbox" id="f-urg"> Urgences / 24h/24</label>
+          <label class="chip"><input type="checkbox" id="f-open"> Ouvert maintenant</label>
+        </div>
+        <div class="chips" id="chips-spec" aria-label="Spécialités et animaux"></div>
+      </fieldset>
+
+      <div class="results-head">
+        <h2 id="count" aria-live="polite">Cherchez une ville pour commencer</h2>
+        <div class="view-switch" role="group" aria-label="Affichage">
+          <button type="button" data-view="map" aria-pressed="true">Carte</button>
+          <button type="button" data-view="list" aria-pressed="false">Liste</button>
+        </div>
+      </div>
+
+      <ol id="liste" class="list" tabindex="-1"></ol>
+
+      <footer class="foot">
+        <p>Données <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs OpenStreetMap</a>, mises à jour en continu par des bénévoles. Elles peuvent être incomplètes : un vétérinaire manque ou une info est fausse ? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corrigez-la en 2 minutes</a>, tout le monde en profitera.</p>
+        <p>Vétofacile ne remplace pas l’avis d’un vétérinaire.</p>
+      </footer>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map" role="region" aria-label="Carte des vétérinaires"></div>
+      <div id="map-msg" class="map-msg" role="status" hidden></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot dot-urg"></i>Urgences / 24h/24</span>
+        <span><i class="dot dot-spec"></i>Spécialité</span>
+        <span><i class="dot"></i>Vétérinaire</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
