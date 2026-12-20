@@ -1,4 +1,4 @@
-/* Vétofacile : carte des vétérinaires (données OpenStreetMap, sans serveur, sans clé d’API) */
+/* Pattebleue : carte des vétérinaires (données OpenStreetMap, sans serveur, sans clé d’API) */
 (function () {
   "use strict";
 
@@ -109,9 +109,11 @@
     if (site && !/^https?:\/\//i.test(site)) site = "https://" + site;
     const phone = (t.phone || t["contact:phone"] || t["contact:mobile"] || "").split(";")[0].trim();
 
+    const fromOverture = el.type === "overture";
     return {
       id: el.type + "/" + el.id,
-      osm: "https://www.openstreetmap.org/" + el.type + "/" + el.id,
+      osm: fromOverture ? "https://www.openstreetmap.org/#map=19/" + lat + "/" + lon : "https://www.openstreetmap.org/" + el.type + "/" + el.id,
+      unverified: fromOverture,
       latlng: L.latLng(lat, lon),
       name: name || "Vétérinaire (nom non renseigné)",
       urg, h24, specs, oh, phone, site,
@@ -164,6 +166,11 @@
       const json = await r.json();
       addElements(json.elements);
       state.staticMode = true;
+      // Vétérinaires absents d’OpenStreetMap, repris d’Overture Maps (non vérifiés par des bénévoles)
+      try {
+        const o = await fetch("data/overture.json");
+        if (o.ok) addElements((await o.json()).elements);
+      } catch (e) { /* facultatif */ }
       hideMsg();
       computeOpening();
       refresh(true);
@@ -277,6 +284,7 @@
       const o = openInfo(v);
       if (o) out.push('<li class="tag ' + (o.open ? "tag-open" : "tag-closed") + '">' + esc(o.text) + "</li>");
     }
+    if (v.unverified) out.push('<li class="tag tag-closed">Info à confirmer</li>');
     for (const id of v.specs) { const s = SPECS.find((x) => x.id === id); out.push('<li class="tag tag-spec">' + esc(s.short) + "</li>"); }
     return out.length ? '<ul class="tags" aria-label="Infos">' + out.join("") + "</ul>" : "";
   }
@@ -295,7 +303,9 @@
       tagsHtml(v, true) +
       (v.oh && !v.h24 ? '<p class="hours">Horaires : ' + esc(v.oh) + "</p>" : "") +
       actionsHtml(v) +
-      '<p class="hours"><a href="' + v.osm + '" target="_blank" rel="noopener">Info erronée ? La corriger</a></p>';
+      (v.unverified
+        ? '<p class="hours">Source : Overture Maps, pas encore vérifiée par les bénévoles OpenStreetMap. <a href="' + v.osm + '" target="_blank" rel="noopener">L’ajouter à OpenStreetMap</a></p>'
+        : '<p class="hours"><a href="' + v.osm + '" target="_blank" rel="noopener">Info erronée ? La corriger</a></p>');
   }
 
   function rebuildMarkers() {
@@ -536,7 +546,7 @@
 
     const urg = { non: "non", garde: "oui, service de garde", "24h": "oui, ouvert 24h/24" }[f.get("urg")];
     const lines = [
-      "Vétérinaire proposé via Vétofacile (à vérifier avant ajout, amenity=veterinary) :",
+      "Vétérinaire proposé via Pattebleue (à vérifier avant ajout, amenity=veterinary) :",
       "Nom : " + nom,
       "Adresse : " + adr + (placed ? "" : " (adresse non trouvée, note placée au centre de la carte)"),
     ];

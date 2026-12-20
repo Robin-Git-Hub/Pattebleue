@@ -22,7 +22,7 @@ async function fetchData() {
         console.log(`→ ${url} (essai ${attempt})`);
         const res = await fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "vetofacile-data-update" },
+          headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "pattebleue-data-update" },
           body: "data=" + encodeURIComponent(QUERY),
           signal: AbortSignal.timeout(330_000),
         });

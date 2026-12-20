@@ -1,4 +1,4 @@
-# Vétofacile
+# Pattebleue
 
 Carte gratuite des vétérinaires en France : urgences et gardes 24h/24, cliniques ouvertes maintenant, spécialités (NAC, chats, chevaux, animaux de ferme, chirurgie, imagerie, comportement…).
 
@@ -16,7 +16,7 @@ Dans ce dossier : `python3 -m http.server 8000` puis ouvrez http://localhost:800
 
 ### Option 1 : GitHub Pages (recommandée, données mises à jour chaque semaine)
 
-1. Créez un compte gratuit sur https://github.com puis un dépôt **public** nommé `vetofacile`.
+1. Créez un compte gratuit sur https://github.com puis un dépôt **public** nommé `pattebleue`.
 2. Envoyez-y tout le contenu de ce dossier (bouton « uploading an existing file », glissez les fichiers, y compris le dossier `.github`).
 3. Dans le dépôt : **Settings → Pages → Branch : main / (root) → Save**. Le site est en ligne quelques minutes plus tard sur `https://VOTRE-NOM.github.io/vetofacile/`.
 4. **Actions → Mise à jour des données → Run workflow** : crée `data/veterinaires.json` (tous les vétérinaires de France). Ensuite c’est automatique chaque lundi.
@@ -34,6 +34,7 @@ Sans fichier de données, le site interroge OpenStreetMap en direct : ça marche
 | `index.html` | La page |
 | `style.css` | Le design (couleurs en haut du fichier) |
 | `app.js` | La carte, les filtres, la recherche ; spécialités reconnues dans `SPECS` |
+| `data/overture.json` | Environ 4 000 vétérinaires absents d’OpenStreetMap, repris d’Overture Maps (licence CDLA Permissive 2.0), mis à jour par `scripts/maj-overture.py` |
 | `data/complements.json` | Vos ajouts à la main (voir `data/LISEZMOI.md`) |
 | `scripts/maj-donnees.mjs` | Télécharge les vétérinaires de France |
 | `vendor/` | Bibliothèques libres : Leaflet, MarkerCluster, opening_hours |
