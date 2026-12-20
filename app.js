@@ -192,6 +192,7 @@
     const ctrl = new AbortController();
     state.loading = ctrl;
     showMsg("Chargement des vétérinaires…");
+    renderList();
 
     for (const url of OVERPASS) {
       try {
@@ -210,6 +211,7 @@
       }
     }
     state.loading = null;
+    renderList();
     showMsg("Le service de données ne répond pas. Déplacez la carte pour réessayer.");
   }
 
@@ -345,6 +347,11 @@
     const what = state.sos || state.urg ? (n > 1 ? "urgences vétérinaires" : "urgence vétérinaire") : (n > 1 ? "vétérinaires" : "vétérinaire");
     count.textContent = n ? n + " " + what + " dans cette zone" : "Aucun résultat dans cette zone";
 
+    if (!n && state.loading) {
+      count.textContent = "Chargement des vétérinaires…";
+      ul.innerHTML = "";
+      return;
+    }
     if (!n) {
       let msg = "<strong>Rien ici avec ces filtres.</strong> Dézoomez la carte ou retirez un filtre.";
       if (state.sos || state.urg) msg = "<strong>Aucune clinique d’urgence connue dans cette zone.</strong> Appelez le <a href=\"tel:3115\">3115</a> pour joindre le vétérinaire de garde, ou dézoomez la carte.";
