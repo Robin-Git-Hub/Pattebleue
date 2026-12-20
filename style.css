@@ -307,7 +307,12 @@ body.sos-on .pin.active { outline-color: #F5EFE8; }
   background: #A8D3EC; color: #2B2622; border: 3px solid #fff;
   box-shadow: 0 3px 8px rgba(43,38,34,.3);
 }
-.marker-cluster.has-urg div { background: #C8233A; color: #fff; }
+.marker-cluster.has-urg div { position: relative; }
+.marker-cluster.has-urg div::after {
+  content: ""; position: absolute; top: -5px; right: -5px; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid #fff;
+  background: linear-gradient(#fff, #fff) center / 22% 60% no-repeat, linear-gradient(#fff, #fff) center / 60% 22% no-repeat, #C8233A;
+}
 
 .leaflet-container { font-family: "Atkinson Hyperlegible", sans-serif; }
 .leaflet-bar { border: 0 !important; box-shadow: var(--shadow-float) !important; border-radius: var(--r-m) !important; overflow: hidden; }

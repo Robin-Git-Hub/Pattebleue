@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#liste">Aller directement à la liste des vétérinaires</a>
@@ -47,7 +47,7 @@
       <form id="search" class="search" role="search">
         <label for="q">Ville, adresse ou code postal</label>
         <div class="search-row">
-          <input id="q" name="q" type="search" autocomplete="street-address" placeholder="ex. Lyon 7e, 33000, rue de la Paix Nantes" enterkeyhint="search">
+          <input id="q" name="q" type="search" autocomplete="street-address" placeholder="ex. Lyon 7e ou 33000" enterkeyhint="search">
           <button type="submit" class="btn">Chercher</button>
         </div>
         <button type="button" id="locate" class="btn btn-ghost">
@@ -166,6 +166,6 @@
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/leaflet.markercluster.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
