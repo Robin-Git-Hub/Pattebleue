@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none" stroke="#2B2622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- oiseau posé sur une branche -->
+<path d="M50 70c0-20 14-34 32-34c14 0 22 8 24 18l14 4l-14 6c-2 24-20 40-42 40c-8 0-12-4-14-8"/>
+<circle cx="92" cy="52" r="3" fill="#2B2622"/>
+<path d="M62 74c12-6 28-2 36 8c-8 12-26 16-40 8z"/><path d="M68 84c8 0 16-2 22-6M70 92c8-2 14-4 20-8" stroke-width="2"/>
+<path d="M56 96L28 108l10-18"/>
+<path d="M74 110v12M86 108v14"/>
+<path d="M30 124c30-4 70-4 110 0"/>
+<path d="M120 124c4-10 12-14 20-12c-2 8-10 12-20 12z" fill="#2B2622"/>
+<g fill="#2B2622" stroke="none"><circle cx="70" cy="56" r="1.5"/><circle cx="76" cy="62" r="1.5"/></g>
+</svg>

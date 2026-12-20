@@ -66,7 +66,7 @@
     disableClusteringAtZoom: 15,
     iconCreateFunction(c) {
       const urg = c.getAllChildMarkers().some((m) => m.options.vet && m.options.vet.urg);
-      return L.divIcon({ html: "<div>" + c.getChildCount() + "</div>", className: "marker-cluster" + (urg ? " has-urg" : ""), iconSize: [38, 38] });
+      return L.divIcon({ html: "<div>" + c.getChildCount() + "</div>", className: "marker-cluster" + (urg ? " has-urg" : ""), iconSize: [42, 42] });
     },
   }).addTo(map);
   const markers = new Map();
@@ -74,7 +74,7 @@
 
   function pinIcon(v, active) {
     const big = v.urg;
-    const size = big ? 36 : 30;
+    const size = big ? 40 : 32;
     const cls = (v.urg ? "urg" : v.specs.length ? "spec" : "") + (active ? " active" : "");
     return L.divIcon({
       className: "pin-wrap",
@@ -332,7 +332,7 @@
     const count = $("#count");
     if (!state.origin && map.getZoom() < 9) {
       count.textContent = "Cherchez une ville pour commencer";
-      ul.innerHTML = '<li class="empty"><strong>Où êtes-vous ?</strong> Tapez une ville ou un code postal, ou touchez « Autour de moi ».</li>';
+      ul.innerHTML = '<li class="empty"><img src="img/chat.svg" alt="" width="110" height="100"><strong>Où êtes-vous ?</strong> Tapez une ville ou un code postal, ou touchez « Autour de moi ».</li>';
       return;
     }
     const view = viewBounds();
@@ -356,7 +356,7 @@
       let msg = "<strong>Rien ici avec ces filtres.</strong> Dézoomez la carte ou retirez un filtre.";
       if (state.sos || state.urg) msg = "<strong>Aucune clinique d’urgence connue dans cette zone.</strong> Appelez le <a href=\"tel:3115\">3115</a> pour joindre le vétérinaire de garde, ou dézoomez la carte.";
       if (map.getZoom() < MIN_ZOOM_DATA && !state.staticMode) msg = "<strong>Zoomez sur la carte</strong> pour voir les vétérinaires.";
-      ul.innerHTML = '<li class="empty">' + msg + ' <button type="button" class="btn btn-ghost" id="zoomout">Élargir la zone</button></li>';
+      ul.innerHTML = '<li class="empty"><img src="img/chien.svg" alt="" width="110" height="100">' + msg + ' <button type="button" class="btn btn-ghost" id="zoomout">Élargir la zone</button></li>';
       const z = $("#zoomout");
       if (z) z.addEventListener("click", () => map.zoomOut(1));
       return;
@@ -402,7 +402,7 @@
   function setOrigin(latlng, label) {
     state.origin = { latlng, label };
     if (meMarker) meMarker.remove();
-    meMarker = L.circleMarker(latlng, { radius: 9, color: "#fff", weight: 3, fillColor: "#2563EB", fillOpacity: 1 }).addTo(map).bindTooltip(label);
+    meMarker = L.circleMarker(latlng, { radius: 9, color: "#fff", weight: 3, fillColor: "#26617F", fillOpacity: 1 }).addTo(map).bindTooltip(label);
   }
 
   $("#search").addEventListener("submit", async (e) => {
@@ -447,7 +447,7 @@
     $("#sos-help").hidden = !on;
     $("#f-urg").checked = on || state.urg;
     $("#f-urg").disabled = on;
-    document.querySelector('meta[name="theme-color"]').content = on ? "#12263A" : "#1F6E5A";
+    document.querySelector('meta[name="theme-color"]').content = on ? "#17222C" : "#F8F3ED";
     if (on) history.replaceState(null, "", "#urgence"); else history.replaceState(null, "", location.pathname + location.search);
     refresh(true);
   }
@@ -476,6 +476,98 @@
     if (v === "map") setTimeout(() => map.invalidateSize(), 50);
   }
   document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+
+  // ---------- Proposer une clinique (note publique OpenStreetMap) ----------
+  const OSM_NOTES = "https://api.openstreetmap.org/api/0.6/notes.json";
+  const dlg = $("#add");
+  const addForm = $("#add-form");
+  $("#a-specs").innerHTML = SPECS.filter((s) => s.id !== "faune").map((s) =>
+    '<label class="chip"><input type="checkbox" name="spec" value="' + esc(s.short) + '"> ' + esc(s.short) + "</label>").join("");
+
+  function addReset() {
+    addForm.reset();
+    $("#add-fields").hidden = false;
+    $("#add-done").hidden = true;
+    $("#add-err").hidden = true;
+    $("#add-send").hidden = false;
+    $("#add-send").disabled = false;
+    $("#add-send").textContent = "Envoyer la proposition";
+    $("#add-cancel").textContent = "Annuler";
+    addForm.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+  }
+  document.querySelectorAll("[data-open-add]").forEach((b) => b.addEventListener("click", () => {
+    addReset();
+    dlg.showModal();
+    $("#a-nom").focus();
+  }));
+  document.querySelectorAll("[data-close-add]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  addForm.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
+
+  function addError(t, field) {
+    const el = $("#add-err");
+    el.textContent = t;
+    el.hidden = false;
+    if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+  }
+
+  addForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!$("#add-done").hidden) { dlg.close(); return; }
+    const f = new FormData(addForm);
+    const nom = (f.get("nom") || "").trim();
+    const adr = (f.get("adr") || "").trim();
+    addForm.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    if (!nom) return addError("Indiquez le nom de la clinique.", $("#a-nom"));
+    if (!adr) return addError("Indiquez l’adresse, pour placer la clinique sur la carte.", $("#a-adr"));
+    $("#add-err").hidden = true;
+    const btn = $("#add-send");
+    btn.disabled = true;
+    btn.textContent = "Envoi…";
+
+    // On place la note à l’adresse donnée ; à défaut, au centre de la carte
+    let ll = map.getCenter();
+    let placed = false;
+    try {
+      const url = NOMINATIM + "?format=jsonv2&limit=1&accept-language=fr&countrycodes=fr,gp,mq,gf,re,yt,pm,bl,mf,nc,pf,wf&q=" + encodeURIComponent(adr);
+      const [g] = await (await fetch(url, { headers: { Accept: "application/json" } })).json();
+      if (g) { ll = L.latLng(+g.lat, +g.lon); placed = true; }
+    } catch (err) { /* on garde le centre de la carte */ }
+
+    const urg = { non: "non", garde: "oui, service de garde", "24h": "oui, ouvert 24h/24" }[f.get("urg")];
+    const lines = [
+      "Vétérinaire proposé via Vétofacile (à vérifier avant ajout, amenity=veterinary) :",
+      "Nom : " + nom,
+      "Adresse : " + adr + (placed ? "" : " (adresse non trouvée, note placée au centre de la carte)"),
+    ];
+    if (f.get("tel")) lines.push("Téléphone : " + f.get("tel").trim());
+    lines.push("Urgences : " + urg);
+    const sp = f.getAll("spec");
+    if (sp.length) lines.push("Spécialités : " + sp.join(", "));
+    if (f.get("horaires")) lines.push("Horaires : " + f.get("horaires").trim());
+    if (f.get("web")) lines.push("Site web : " + f.get("web").trim());
+    if (f.get("note")) lines.push("Remarque : " + f.get("note").trim());
+
+    try {
+      const body = new URLSearchParams({ lat: ll.lat.toFixed(6), lon: ll.lng.toFixed(6), text: lines.join("\n") });
+      const res = await fetch(OSM_NOTES, { method: "POST", body });
+      if (!res.ok) throw new Error(res.status);
+      const note = await res.json();
+      const id = note && note.properties && note.properties.id;
+      $("#add-link").href = id ? "https://www.openstreetmap.org/note/" + id : "https://www.openstreetmap.org/#map=18/" + ll.lat + "/" + ll.lng + "&layers=N";
+      $("#add-fields").hidden = true;
+      $("#add-done").hidden = false;
+      btn.textContent = "Fermer";
+      btn.disabled = false;
+      $("#add-cancel").hidden = true;
+      $("#add-done").focus();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Envoyer la proposition";
+      addError("L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez dans un instant.");
+    }
+  });
+  dlg.addEventListener("close", () => { $("#add-cancel").hidden = false; });
 
   // ---------- Démarrage ----------
   let moveTimer = null;

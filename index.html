@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vétofacile : trouver un vétérinaire et les urgences près de chez vous</title>
   <meta name="description" content="Carte gratuite des vétérinaires en France : urgences 24h/24, cliniques ouvertes maintenant et spécialités (NAC, équins, comportement…).">
-  <meta name="theme-color" content="#1F6E5A">
+  <meta name="theme-color" content="#F8F3ED">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="style.css">
@@ -19,8 +20,12 @@
   <div class="app">
     <aside class="panel" aria-label="Recherche et résultats">
       <header class="brand">
-        <h1><img src="icon.svg" alt="" width="36" height="36"> Vétofacile</h1>
+        <h1><img src="icon.svg" alt="" width="44" height="44"> Vétofacile</h1>
         <p class="tagline">Le bon vétérinaire, au bon endroit, au bon moment.</p>
+        <button type="button" class="add-btn add-btn-head" data-open-add aria-label="Proposer une clinique">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Proposer
+        </button>
       </header>
 
       <button type="button" id="sos" class="sos" aria-pressed="false">
@@ -71,7 +76,7 @@
       <ol id="liste" class="list" tabindex="-1"></ol>
 
       <footer class="foot">
-        <p>Données <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs OpenStreetMap</a>, mises à jour en continu par des bénévoles. Elles peuvent être incomplètes : un vétérinaire manque ou une info est fausse ? <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corrigez-la en 2 minutes</a>, tout le monde en profitera.</p>
+        <p>Données <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs OpenStreetMap</a>, mises à jour en continu par des bénévoles. Elles peuvent être incomplètes : un vétérinaire manque ou une info est fausse ? <button type="button" class="linkish" data-open-add>Proposez une clinique</button> ou <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">corrigez une info</a> : tout le monde en profitera.</p>
         <p>Vétofacile ne remplace pas l’avis d’un vétérinaire.</p>
       </footer>
     </aside>
@@ -79,6 +84,10 @@
     <main class="map-wrap">
       <div id="map" role="region" aria-label="Carte des vétérinaires"></div>
       <div id="map-msg" class="map-msg" role="status" hidden></div>
+      <button type="button" class="add-btn add-btn-map" data-open-add>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        Proposer une clinique
+      </button>
       <div class="legend" aria-hidden="true">
         <span><i class="dot dot-urg"></i>Urgences / 24h/24</span>
         <span><i class="dot dot-spec"></i>Spécialité</span>
@@ -86,6 +95,74 @@
       </div>
     </main>
   </div>
+
+  <dialog id="add" class="add" aria-labelledby="add-title">
+    <form id="add-form" method="dialog" novalidate>
+      <header class="add-head">
+        <img src="img/lapin.svg" alt="" width="96" height="90" class="add-art">
+        <div>
+          <h2 id="add-title">Proposer une clinique</h2>
+          <p>Une clinique manque ou a changé ? Dites-le-nous en une minute.</p>
+        </div>
+        <button type="button" class="add-close" data-close-add aria-label="Fermer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="add-body" id="add-fields">
+        <p class="field">
+          <label for="a-nom">Nom de la clinique <span class="req">(obligatoire)</span></label>
+          <input id="a-nom" name="nom" required autocomplete="organization" placeholder="ex. Clinique vétérinaire des Tilleuls">
+        </p>
+        <p class="field">
+          <label for="a-adr">Adresse complète <span class="req">(obligatoire)</span></label>
+          <input id="a-adr" name="adr" required autocomplete="street-address" placeholder="ex. 12 rue des Lilas, 69007 Lyon">
+        </p>
+        <p class="field">
+          <label for="a-tel">Téléphone</label>
+          <input id="a-tel" name="tel" type="tel" autocomplete="tel" placeholder="ex. 04 72 00 00 00">
+        </p>
+        <fieldset class="field">
+          <legend>Reçoit-elle les urgences ?</legend>
+          <div class="seg">
+            <label><input type="radio" name="urg" value="non" checked> Non</label>
+            <label><input type="radio" name="urg" value="garde"> Oui, en garde</label>
+            <label><input type="radio" name="urg" value="24h"> Oui, 24h/24</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Spécialités ou animaux soignés</legend>
+          <div class="chips" id="a-specs"></div>
+        </fieldset>
+        <p class="field">
+          <label for="a-h">Horaires</label>
+          <input id="a-h" name="horaires" placeholder="ex. lun-ven 8h-19h, sam 9h-12h">
+        </p>
+        <p class="field">
+          <label for="a-web">Site web</label>
+          <input id="a-web" name="web" type="url" inputmode="url" placeholder="https://">
+        </p>
+        <p class="field">
+          <label for="a-note">Autre chose à savoir ?</label>
+          <textarea id="a-note" name="note" rows="2" placeholder="ex. la clinique a déménagé, nouveau numéro…"></textarea>
+        </p>
+        <p class="add-info">Votre proposition est envoyée sous forme de <strong>note publique OpenStreetMap</strong>. Des bénévoles la vérifient puis l’ajoutent à la carte, souvent en quelques jours. N’y écrivez rien de personnel.</p>
+        <p id="add-err" class="add-err" role="alert" hidden></p>
+      </div>
+
+      <div class="add-done" id="add-done" hidden tabindex="-1">
+        <img src="img/oiseau.svg" alt="" width="120" height="110">
+        <h3>Merci, c’est envoyé !</h3>
+        <p>Votre proposition a été transmise aux bénévoles OpenStreetMap. Elle apparaîtra sur Vétofacile une fois vérifiée.</p>
+        <p><a id="add-link" href="#" target="_blank" rel="noopener">Suivre ma proposition</a></p>
+      </div>
+
+      <footer class="add-foot">
+        <button type="button" class="btn btn-ghost" data-close-add id="add-cancel">Annuler</button>
+        <button type="submit" class="btn" id="add-send" value="send">Envoyer la proposition</button>
+      </footer>
+    </form>
+  </dialog>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/leaflet.markercluster.js"></script>

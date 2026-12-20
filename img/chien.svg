@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" fill="none" stroke="#2B2622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- chien assis, oreilles tombantes -->
+<path d="M56 40c0-16 12-26 28-26s28 10 28 26v14c0 14-12 24-28 24S56 68 56 54z"/>
+<path d="M58 34c-14 0-22 14-20 30c1 8 8 10 12 4l6-14" fill="#2B2622"/>
+<path d="M110 34c14 0 22 14 20 30c-1 8-8 10-12 4l-6-14"/>
+<path d="M72 44c2-2 5-2 7 0"/><path d="M90 44c2-2 5-2 7 0"/>
+<ellipse cx="84" cy="58" rx="6" ry="4.5" fill="#2B2622"/>
+<path d="M84 63v5c-4 4-9 4-12 1M84 68c4 4 9 4 12 1"/>
+<path d="M66 76c-10 14-16 34-16 56c0 20 6 30 16 32h44c10-2 14-14 12-34c-2-20-8-38-18-54"/>
+<path d="M70 120v42M96 122v40"/>
+<path d="M60 164h20M90 164h22"/>
+<path d="M120 140c14 0 22-8 24-20" />
+<path d="M64 84c8 6 30 6 40 0" stroke-width="5"/>
+<circle cx="84" cy="92" r="4" fill="#2B2622"/>
+<g fill="#2B2622" stroke="none"><circle cx="100" cy="112" r="1.6"/><circle cx="106" cy="118" r="1.6"/><circle cx="98" cy="122" r="1.6"/><circle cx="62" cy="30" r="1.4"/></g>
+</svg>

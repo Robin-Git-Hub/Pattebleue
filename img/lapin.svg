@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 160" fill="none" stroke="#2B2622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- lapin couché (NAC) -->
+<path d="M44 74c-4-26 0-58 10-60c8-2 10 24 8 50"/>
+<path d="M62 70c4-24 16-50 26-46c8 4-2 30-12 48"/>
+<path d="M52 66c3-18 4-34 2-40" stroke-width="2"/>
+<path d="M40 104c-6-24 8-40 30-40c18 0 30 12 32 26"/>
+<path d="M58 92c2-2 5-2 7 0"/>
+<path d="M44 106l-3 3h6z" fill="#2B2622"/>
+<path d="M40 112c2 4 6 4 8 1M44 108l-14 2M46 112l-12 8"/>
+<path d="M100 90c20-10 46-4 54 18c6 18-6 34-30 34H58c-10 0-18-6-18-14"/>
+<path d="M60 142c-4-8 0-16 10-16s14 8 12 16"/>
+<circle cx="154" cy="112" r="8" fill="#2B2622"/>
+<g fill="#2B2622" stroke="none"><circle cx="118" cy="104" r="1.6"/><circle cx="126" cy="112" r="1.6"/><circle cx="114" cy="116" r="1.6"/><circle cx="132" cy="100" r="1.6"/></g>
+<path d="M20 146h140" stroke-width="2"/>
+</svg>
